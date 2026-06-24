@@ -1,0 +1,173 @@
+/* ============================================
+   Flappy Antonella - Estilos
+   Layout responsivo para telemóvel e computador
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(180deg, #87ceeb 0%, #b8e6ff 50%, #ffe4f0 100%);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 480px;
+  max-height: 800px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Overlays (telas de menu) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.overlay .btn {
+  pointer-events: auto;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+/* Título principal */
+.game-title {
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 800;
+  color: #ff6b9d;
+  text-shadow:
+    3px 3px 0 #fff,
+    -1px -1px 0 #fff,
+    1px -1px 0 #fff,
+    -1px 1px 0 #fff,
+    0 4px 8px rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.02em;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.game-subtitle {
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  color: #5a3d6b;
+  font-weight: 600;
+}
+
+.game-over-title {
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  font-weight: 800;
+  color: #ff6b9d;
+  text-shadow: 2px 2px 0 #fff;
+}
+
+.final-score-label {
+  font-size: 1.1rem;
+  color: #5a3d6b;
+  font-weight: 600;
+}
+
+.final-score {
+  font-size: clamp(3rem, 12vw, 4.5rem);
+  font-weight: 800;
+  color: #ffd93d;
+  text-shadow:
+    2px 2px 0 #ff9f43,
+    0 4px 8px rgba(0, 0, 0, 0.2);
+  line-height: 1;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #7b6b8a;
+  margin-top: 0.5rem;
+  max-width: 280px;
+}
+
+/* Botões */
+.btn {
+  border: none;
+  border-radius: 50px;
+  padding: 0.9rem 2.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #ff9f43 0%, #ff6b35 100%);
+  color: #fff;
+  box-shadow:
+    0 4px 0 #d35400,
+    0 6px 16px rgba(255, 107, 53, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 #d35400,
+    0 8px 20px rgba(255, 107, 53, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #d35400,
+    0 4px 10px rgba(255, 107, 53, 0.3);
+}
+
+/* Animação suave do título */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Desktop: centralizar com bordas arredondadas */
+@media (min-width: 500px) {
+  .game-wrapper {
+    padding: 1rem;
+  }
+
+  #gameCanvas {
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(90, 61, 107, 0.25);
+  }
+}

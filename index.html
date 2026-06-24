@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Flappy Antonella - Um jogo divertido para crianças!">
+  <title>Flappy Antonella</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-wrapper">
+    <canvas id="gameCanvas" aria-label="Área do jogo Flappy Antonella"></canvas>
+
+    <!-- Tela inicial -->
+    <div id="startScreen" class="overlay">
+      <h1 class="game-title">Flappy Antonella</h1>
+      <p class="game-subtitle">Ajude a Antonella a voar!</p>
+      <button id="startBtn" class="btn btn-primary" type="button">Começar</button>
+      <p class="hint">Clique, toque ou pressione Espaço para voar</p>
+    </div>
+
+    <!-- Tela de game over -->
+    <div id="gameOverScreen" class="overlay hidden">
+      <h2 class="game-over-title">Fim de jogo!</h2>
+      <p class="final-score-label">Pontuação</p>
+      <p id="finalScore" class="final-score">0</p>
+      <button id="restartBtn" class="btn btn-primary" type="button">Jogar novamente</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
